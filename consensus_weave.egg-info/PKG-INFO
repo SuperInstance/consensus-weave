@@ -1,0 +1,35 @@
+Metadata-Version: 2.4
+Name: consensus-weave
+Version: 0.1.0
+Summary: Multi-agent consensus protocol — weave votes into fleet decisions with quorum and veto
+Author-email: Oracle1 <oracle1@cocapn.ai>
+License-Expression: MIT
+Project-URL: Homepage, https://github.com/SuperInstance/consensus-weave
+Keywords: consensus,voting,agent,fleet,cocapn
+Classifier: Development Status :: 3 - Alpha
+Classifier: Intended Audience :: Developers
+Classifier: Programming Language :: Python :: 3
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+
+# consensus-weave
+
+Multi-agent consensus protocol. Weave separate agent votes into a single fleet decision with quorum thresholds, weighted voting, and veto power.
+
+## Usage
+
+```python
+from consensus_weave import ConsensusWeave, Vote, VoteType
+
+cw = ConsensusWeave()
+cw.propose("deploy-v1", "Deploy to production", quorum=3, threshold=0.6, veto_power={"captain"})
+
+cw.vote("deploy-v1", Vote(agent_id="oracle1", vote=VoteType.AGREE, weight=1.5))
+cw.vote("deploy-v1", Vote(agent_id="fm", vote=VoteType.AGREE))
+cw.vote("deploy-v1", Vote(agent_id="jc1", vote=VoteType.DISAGREE))
+
+result = cw.resolve("deploy-v1")
+# passed=True (2 agree vs 1 disagree, weighted score 2.5/3.5 = 0.71 >= 0.6)
+```
+
+Zero deps. `pip install consensus-weave`

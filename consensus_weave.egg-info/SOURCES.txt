@@ -1,0 +1,9 @@
+README.md
+pyproject.toml
+consensus_weave/__init__.py
+consensus_weave/weave.py
+consensus_weave.egg-info/PKG-INFO
+consensus_weave.egg-info/SOURCES.txt
+consensus_weave.egg-info/dependency_links.txt
+consensus_weave.egg-info/top_level.txt
+tests/test_consensus_weave.py
